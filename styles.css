@@ -333,7 +333,7 @@ p { margin: 0; }
   place-items: center;
   overflow: hidden;
 }
-.card__trunks { width: 56%; height: auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.18)); }
+.card__trunks { width: 76%; height: auto; }
 .card__tag {
   position: absolute;
   top: 0.85rem;

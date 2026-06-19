@@ -63,17 +63,81 @@
     }
   ];
 
-  /* ---------- trunks graphic (generated, per-product colours) ---------- */
+  /* ---------- colour helpers ---------- */
+  function parseHex(hex) {
+    var h = hex.replace("#", "");
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function toHex(rgb) {
+    return "#" + rgb.map(function (n) {
+      var c = Math.max(0, Math.min(255, Math.round(n))).toString(16);
+      return c.length === 1 ? "0" + c : c;
+    }).join("");
+  }
+  function mix(hex, target, amt) {
+    var a = parseHex(hex);
+    return toHex([a[0] + (target - a[0]) * amt, a[1] + (target - a[1]) * amt, a[2] + (target - a[2]) * amt]);
+  }
+  function lighten(hex, amt) { return mix(hex, 255, amt); }
+  function darken(hex, amt) { return mix(hex, 0, amt); }
+
+  /* ---------- product render (generated SVG, per-product colourway) ---------- */
+  // Detailed swim-trunks illustration: fabric shading, waistband, drawstring,
+  // seams, sheen and a studio contact shadow. Built once per product id.
+  var TRUNKS =
+    "M58 56 a10 10 0 0 1 10 -10 H252 a10 10 0 0 1 10 10 " +
+    "l5 96 q3 24 -4 44 l-11 34 a12 12 0 0 1 -12 9 H190 q-11 0 -14 -10 " +
+    "l-14 -54 q-2 -7 -4 0 l-14 54 q-3 10 -14 10 H82 a12 12 0 0 1 -12 -9 " +
+    "l-11 -34 q-7 -20 -4 -44 Z";
+
   function trunksSVG(c1, c2, id) {
-    var grad = "g-" + id;
+    var hi = lighten(c1, 0.42);
+    var mid = c1;
+    var lo = darken(c2, 0.22);
+    var band = lighten(c1, 0.18);
+    var bandHi = lighten(c1, 0.55);
+    var seam = darken(c2, 0.35);
+    var u = "t" + id;
     return (
-      '<svg class="card__trunks" viewBox="0 0 200 150" role="img" aria-label="Badbyxor">' +
-      '<defs><linearGradient id="' + grad + '" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/>' +
-      "</linearGradient></defs>" +
-      '<path fill="url(#' + grad + ')" d="M26 28 H174 a6 6 0 0 1 6 6 V118 a4 4 0 0 1 -4 4 H116 a4 4 0 0 1 -4 -3 L101 74 a1.5 1.5 0 0 0 -2 0 L88 119 a4 4 0 0 1 -4 3 H24 a4 4 0 0 1 -4 -4 V34 a6 6 0 0 1 6 -6 Z"/>' +
-      '<rect x="20" y="28" width="160" height="12" rx="2" fill="rgba(255,255,255,0.25)"/>' +
-      '<rect x="20" y="40" width="160" height="2.5" fill="rgba(0,0,0,0.12)"/>' +
+      '<svg class="card__trunks" viewBox="0 0 320 250" role="img" aria-label="Badbyxor, ' + id + '">' +
+        "<defs>" +
+          '<linearGradient id="fab-' + u + '" x1="0" y1="0" x2="0.15" y2="1">' +
+            '<stop offset="0" stop-color="' + hi + '"/>' +
+            '<stop offset="0.45" stop-color="' + mid + '"/>' +
+            '<stop offset="1" stop-color="' + lo + '"/>' +
+          "</linearGradient>" +
+          '<linearGradient id="edge-' + u + '" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0" stop-color="#000" stop-opacity="0.28"/>' +
+            '<stop offset="0.2" stop-color="#000" stop-opacity="0"/>' +
+            '<stop offset="0.8" stop-color="#000" stop-opacity="0"/>' +
+            '<stop offset="1" stop-color="#000" stop-opacity="0.3"/>' +
+          "</linearGradient>" +
+          '<linearGradient id="band-' + u + '" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0" stop-color="' + bandHi + '"/>' +
+            '<stop offset="1" stop-color="' + band + '"/>' +
+          "</linearGradient>" +
+          '<filter id="soft-' + u + '" x="-30%" y="-30%" width="160%" height="160%">' +
+            '<feGaussianBlur stdDeviation="7"/>' +
+          "</filter>" +
+          '<clipPath id="clip-' + u + '"><path d="' + TRUNKS + '"/></clipPath>' +
+        "</defs>" +
+        '<ellipse cx="162" cy="236" rx="116" ry="13" fill="#000" opacity="0.16" filter="url(#soft-' + u + ')"/>' +
+        '<path d="' + TRUNKS + '" fill="url(#fab-' + u + ')"/>' +
+        '<g clip-path="url(#clip-' + u + ')">' +
+          '<path d="' + TRUNKS + '" fill="url(#edge-' + u + ')"/>' +
+          '<ellipse cx="118" cy="96" rx="60" ry="40" fill="#fff" opacity="0.16" filter="url(#soft-' + u + ')"/>' +
+          '<path d="M160 86 L160 150" stroke="' + seam + '" stroke-width="2.5" opacity="0.4" fill="none"/>' +
+          '<path d="M150 210 q12 6 22 0" stroke="' + seam + '" stroke-width="2" opacity="0.3" fill="none" stroke-dasharray="4 4"/>' +
+        "</g>" +
+        // waistband
+        '<rect x="55" y="44" width="210" height="30" rx="9" fill="url(#band-' + u + ')"/>' +
+        '<line x1="62" y1="52" x2="258" y2="52" stroke="' + lo + '" stroke-width="1.4" opacity="0.45" stroke-dasharray="5 4"/>' +
+        '<line x1="62" y1="67" x2="258" y2="67" stroke="' + lo + '" stroke-width="1.4" opacity="0.45" stroke-dasharray="5 4"/>' +
+        // drawstring bow
+        '<path d="M150 74 q-22 -6 -30 4 q12 8 30 -1 Z" fill="' + lo + '" opacity="0.85"/>' +
+        '<path d="M170 74 q22 -6 30 4 q-12 8 -30 -1 Z" fill="' + lo + '" opacity="0.85"/>' +
+        '<path d="M152 74 l-6 22 M168 74 l6 22" stroke="' + lo + '" stroke-width="3" stroke-linecap="round"/>' +
+        '<circle cx="160" cy="74" r="5.5" fill="' + seam + '"/>' +
       "</svg>"
     );
   }
@@ -92,7 +156,8 @@
   function renderProducts() {
     var grid = document.getElementById("productGrid");
     grid.innerHTML = PRODUCTS.map(function (p) {
-      var bg = "background:linear-gradient(135deg," + p.colors[0] + "1a," + p.colors[1] + "33)";
+      var bg = "background:radial-gradient(78% 70% at 50% 30%, #fdfbf6 0%, " +
+        lighten(p.colors[0], 0.82) + " 62%, " + lighten(p.colors[0], 0.62) + " 100%)";
       return (
         '<article class="card">' +
           '<div class="card__visual" style="' + bg + '">' +
