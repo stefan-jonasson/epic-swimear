@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tredje Benet — Premium badmode för den självsäkre</title>
+  <meta name="description" content="Premium badbyxor designade i Sverige för herrar som vet vad de bär. Italiensk quick-dry-väv, genomtänkt passform och diskret leverans." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A9%B3%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip-link" href="#kollektion">Hoppa till kollektionen</a>
+
+  <div class="announce">
+    <p>Fri frakt över 699 kr · Diskret paketering är standard — inte ett tillval.</p>
+  </div>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Tredje Benet, till toppen">
+      <span class="brand__mark" aria-hidden="true">III</span>
+      <span class="brand__name">Tredje&nbsp;Benet</span>
+    </a>
+    <nav class="nav__links" aria-label="Huvudmeny">
+      <a href="#kollektion">Kollektion</a>
+      <a href="#material">Hantverk</a>
+      <a href="#storlek">Storleksguide</a>
+      <a href="#omdomen">Omdömen</a>
+    </nav>
+    <button class="cart-btn" id="cartOpen" aria-haspopup="dialog">
+      Varukorg <span class="cart-btn__count" id="cartCount" aria-label="artiklar i varukorgen">0</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero__water" id="waterCanvas" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <p class="eyebrow eyebrow--light">Badmode · Maison de bain · sedan 2026</p>
+        <h1 class="hero__title" id="hero-title">Självförtroende,<br />sytt på rätt ställe.</h1>
+        <p class="hero__lede">Premium badbyxor designade i Sverige för herrar som vet vad de bär — och bär det med en axelryckning av lugn. All form. Inget krångel.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#kollektion">Se kollektionen</a>
+          <a class="btn btn--ghost" href="#storlek">Hitta din passform</a>
+        </div>
+        <dl class="hero__stats">
+          <div><dt>Modeller</dt><dd>12</dd></div>
+          <div><dt>Återköp</dt><dd>98%</dd></div>
+          <div><dt>Ursäkter</dt><dd>0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- MANIFEST / VALUE PROPS -->
+    <section class="section section--paper" id="material" aria-labelledby="material-title">
+      <div class="section__head">
+        <p class="eyebrow">Hantverket</p>
+        <h2 class="section__title" id="material-title">Vi tar badbyxor på fullständigt allvar. Någon måste.</h2>
+      </div>
+      <div class="props">
+        <article class="prop">
+          <span class="prop__no">01</span>
+          <h3>Väv som håller</h3>
+          <p>Italiensk quick-dry i 4-vägs stretch. Torkar på minuter, behåller formen i åratal och bleknar inte efter första klorbadet.</p>
+        </article>
+        <article class="prop">
+          <span class="prop__no">02</span>
+          <h3>Konstruktion med stöd</h3>
+          <p>En genomtänkt inre arkitektur. Allt sitter där det ska — på bryggan, i hoppet och under den något för långa simturen tillbaka.</p>
+        </article>
+        <article class="prop">
+          <span class="prop__no">03</span>
+          <h3>Diskret till dörren</h3>
+          <p>Neutral förpackning utan skvallrande avsändare. Brevbäraren behöver aldrig få veta vad du beställt. Det stannar mellan dig och Medelhavet.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- COLLECTION -->
+    <section class="section" id="kollektion" aria-labelledby="kollektion-title">
+      <div class="section__head section__head--row">
+        <div>
+          <p class="eyebrow">Kollektion VT26</p>
+          <h2 class="section__title" id="kollektion-title">Tolv modeller.<br />En självklar känsla.</h2>
+        </div>
+        <p class="section__note">Varje par levereras med ett ärligt produktblad. Vi avrundar aldrig uppåt.</p>
+      </div>
+      <div class="grid" id="productGrid"><!-- products injected by app.js --></div>
+    </section>
+
+    <!-- SIZE GUIDE -->
+    <section class="section section--teal" id="storlek" aria-labelledby="storlek-title">
+      <div class="size">
+        <div class="size__intro">
+          <p class="eyebrow eyebrow--light">Storleksguide</p>
+          <h2 class="section__title" id="storlek-title">Rätt passform slår allt annat.</h2>
+          <p class="size__text">Mät runt midjan där byxan ska sitta — inte där du önskar att den satt. Är du mellan två storlekar väljer du den mindre för säkrare passform, den större för lugnare lunch.</p>
+          <p class="size__note">Osäker? Skriv till oss. Vi har hört alla frågor och rodnar inte längre.</p>
+        </div>
+        <table class="size__table">
+          <caption class="visually-hidden">Storlekstabell med midjemått och passform</caption>
+          <thead>
+            <tr><th scope="col">Storlek</th><th scope="col">Midja</th><th scope="col">Passform</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">S</th><td>74–80 cm</td><td>Nätt &amp; säker</td></tr>
+            <tr><th scope="row">M</th><td>81–88 cm</td><td>Den gyllene medelvägen</td></tr>
+            <tr><th scope="row">L</th><td>89–96 cm</td><td>Bekväm med utrymme</td></tr>
+            <tr><th scope="row">XL</th><td>97–106 cm</td><td>Generös &amp; obekymrad</td></tr>
+            <tr><th scope="row">XXL</th><td>107–116 cm</td><td>Inga kompromisser</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section section--paper" id="omdomen" aria-labelledby="omdomen-title">
+      <div class="section__head">
+        <p class="eyebrow">Omdömen</p>
+        <h2 class="section__title" id="omdomen-title">4,9 av 5. De övriga 0,1 hade fel storlek.</h2>
+      </div>
+      <div class="reviews">
+        <figure class="review">
+          <div class="review__stars" aria-label="5 av 5 stjärnor">★★★★★</div>
+          <blockquote>Bästa köpet sedan båten. Bryggan har aldrig känts tryggare, och grannarna har slutat låtsas att de inte tittar.</blockquote>
+          <figcaption><span class="review__av" aria-hidden="true">GT</span>Göran T. · Marstrand</figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review__stars" aria-label="5 av 5 stjärnor">★★★★★</div>
+          <blockquote>Beställde ett par till svärfar inför midsommar. Han sa inget, men han nickade. Det säger allt.</blockquote>
+          <figcaption><span class="review__av" aria-hidden="true">AL</span>Anneli L. · Borås</figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review__stars" aria-label="5 av 5 stjärnor">★★★★★</div>
+          <blockquote>Torrare på tre minuter än mina gamla efter en hel dag. Produktbladet stämde på centimetern. Imponerande.</blockquote>
+          <figcaption><span class="review__av" aria-hidden="true">RK</span>Rikard K. · Helsingborg</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER CTA -->
+    <section class="section section--cta" aria-labelledby="cta-title">
+      <div class="cta">
+        <h2 class="section__title" id="cta-title">Först till bryggan.</h2>
+        <p>Nya släpp, tidiga storlekar och brev som faktiskt går att läsa. Ingen spam — vi har självförtroende nog att inte tjata.</p>
+        <form class="cta__form" id="newsletter" novalidate>
+          <label class="visually-hidden" for="email">Din e-postadress</label>
+          <input type="email" id="email" name="email" placeholder="din@epost.se" autocomplete="email" required />
+          <button type="submit" class="btn btn--primary">Håll mig uppdaterad</button>
+        </form>
+        <p class="cta__msg" id="ctaMsg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="brand__mark" aria-hidden="true">III</span>
+        <p>Tredje Benet — premium badmode, designat i Sverige, buret med stil.</p>
+      </div>
+      <nav class="footer__col" aria-label="Handla">
+        <h4>Handla</h4>
+        <a href="#kollektion">Kollektion</a>
+        <a href="#storlek">Storleksguide</a>
+        <a href="#material">Hantverk</a>
+      </nav>
+      <nav class="footer__col" aria-label="Kundtjänst">
+        <h4>Kundtjänst</h4>
+        <a href="#omdomen">Omdömen</a>
+        <a href="#">Frakt &amp; retur</a>
+        <a href="#">Kontakt</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Tredje Benet AB · Org.nr 556677-8899 (på låtsas)</p>
+      <p>Diskret paketering · 30 dagars öppet köp · Tillverkat med glimten i ögat</p>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="drawer__backdrop" id="cartBackdrop"></div>
+    <aside class="drawer__panel" aria-label="Varukorg">
+      <div class="drawer__head">
+        <h2 id="cartTitle">Din varukorg</h2>
+        <button class="drawer__close" id="cartClose" aria-label="Stäng varukorgen">×</button>
+      </div>
+      <div class="drawer__items" id="cartItems"></div>
+      <div class="drawer__foot">
+        <div class="drawer__sum">
+          <span>Summa</span>
+          <span id="cartTotal">0 kr</span>
+        </div>
+        <p class="drawer__ship" id="cartShip"></p>
+        <button class="btn btn--primary btn--block" id="checkout">Till kassan</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
